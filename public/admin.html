@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>관리자 - 룰렛 설정</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;padding:20px;background:#fff;color:#111;}
+  h2{margin:0 0 12px 0;}
+  input, button, textarea{font-size:14px;padding:8px;margin:6px 0;}
+  .slot-list{display:flex;flex-direction:column;gap:6px;max-width:720px;}
+  .slot-row{display:flex;gap:8px;align-items:center;}
+  .slot-row input{flex:1;padding:8px;border-radius:6px;border:1px solid #ddd;}
+  .controls{margin-top:12px;display:flex;gap:8px;align-items:center;}
+  .small{width:80px;}
+  .msg{margin-top:8px;color:green;}
+  .err{margin-top:8px;color:#c00;}
+</style>
+</head>
+<body>
+  <h2>관리자 페이지</h2>
+
+  <div>
+    <label>관리자 토큰: <input id="token" placeholder="관리자 토큰 입력"></label>
+    <button id="saveToken">저장</button>
+  </div>
+
+  <div style="margin-top:8px;">
+    <button id="loadBtn">현재 슬롯 불러오기</button>
+    <button id="saveBtn">저장 전체 교체</button>
+    <button id="addBtn">칸 추가</button>
+  </div>
+
+  <div class="slot-list" id="slotList" style="margin-top:12px;"></div>
+
+  <div class="controls">
+    <label>강제 결과 인덱스 <input id="forceIndex" type="number" min="0" class="small"></label>
+    <button id="setForce">강제 지정</button>
+    <button id="clearForce">해제</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+  <div class="err" id="err"></div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

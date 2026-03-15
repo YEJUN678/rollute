@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>룰렛</title>
+<style>
+  :root { --size:420px; }
+  body { font-family: Arial, Helvetica, sans-serif; display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px; background:#f5f7fb; color:#111; }
+  h2 { margin:0; }
+  #wheelWrap { position:relative; width:var(--size); height:var(--size); }
+  #wheel { width:100%; height:100%; border-radius:50%; box-shadow:0 8px 30px rgba(0,0,0,0.12); overflow:visible; position:relative; will-change: transform; }
+  .wheel-label { font-size:14px; padding:4px 8px; background:rgba(0,0,0,0.18); border-radius:6px; color:#fff; font-weight:700; white-space:nowrap; }
+  #pointer { position:absolute; left:50%; top:-12px; transform:translateX(-50%); z-index:30; }
+  #spinBtn { padding:12px 20px; background:#0066ff; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700; box-shadow:0 6px 18px rgba(0,102,255,0.18); }
+  #spinBtn:disabled { opacity:0.6; cursor:not-allowed; }
+  #resultBox { margin-top:8px; font-size:18px; min-height:24px; }
+  .editor { margin-top:8px; width:var(--size); max-width:100%; background:#fff;padding:12px;border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+  .slot-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
+  .slot-row input{flex:1;padding:8px;border-radius:6px;border:1px solid #ddd;}
+  .small{width:80px;}
+  @media(max-width:480px){ :root{--size:320px;} .wheel-label{font-size:12px;} }
+</style>
+</head>
+<body>
+  <h2>룰렛</h2>
+  <div id="wheelWrap">
+    <div id="wheel"></div>
+    <div id="pointer">
+      <div style="width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid #ff3b30;"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;">
+    <button id="spinBtn">돌리기</button>
+    <button id="openEditor">칸 편집</button>
+    <button id="savePublic" title="서버에 저장 (모두에게 적용)">저장(공개)</button>
+  </div>
+
+  <div id="resultBox"></div>
+
+  <div class="editor" id="editor" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>칸 편집 (사용자)</strong>
+      <div>
+        <button id="addSlot">칸 추가</button>
+        <button id="closeEditor">닫기</button>
+      </div>
+    </div>
+    <div id="slotList" style="margin-top:8px;"></div>
+    <div style="margin-top:8px;color:#666;font-size:13px;">
+      저장하면 서버의 슬롯이 변경됩니다. (데모용: 누구나 변경 가능)
+    </div>
+  </div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>
